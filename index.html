@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$SUITCAT — He Means Business</title>
+<meta name="description" content="$SUITCAT on Solana. He means business. Not financial advice. DYOR.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161225;
+    --bg-deep:#0f0c1c;
+    --pink:#ff3fa4;
+    --purple:#8b3fff;
+    --cyan:#2fe0ff;
+    --yellow:#ffe135;
+    --orange:#ff8a3d;
+    --ink:#1c1330;
+    --paper:#fffaf2;
+    --paper-dim:#efe6ff;
+    --ink-dim:#6b5f8a;
+    --line: rgba(255,255,255,0.5);
+    --radius:18px;
+    --display:'Titan One', cursive;
+    --display2:'Baloo 2', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--paper); font-family:var(--body); overflow-x:hidden; }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--pink); color:#fff; }
+
+  /* ---------- confetti layer ---------- */
+  #confetti{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .confetto{ position:absolute; top:-30px; border-radius:3px; animation: confetti-fall linear infinite; }
+  @keyframes confetti-fall{
+    0%{ transform:translateY(-30px) rotate(0deg); opacity:0; }
+    8%{ opacity:0.85; }
+    92%{ opacity:0.6; }
+    100%{ transform:translateY(110vh) rotate(340deg); opacity:0; }
+  }
+
+  /* ---------- sticker utility ---------- */
+  .sticker{
+    border:4px solid var(--paper); border-radius:var(--radius);
+    box-shadow:0 14px 0 -6px rgba(0,0,0,0.18), 0 18px 34px -14px rgba(0,0,0,0.45);
+  }
+
+  /* ---------- nav ---------- */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    background:linear-gradient(to bottom, rgba(15,12,28,0.94), rgba(15,12,28,0));
+    backdrop-filter:blur(6px);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-size:15px; letter-spacing:0.3px; color:var(--paper); }
+  .brand img{ width:36px; height:36px; border-radius:50%; object-fit:cover; border:3px solid var(--paper); box-shadow:0 0 0 3px var(--pink); }
+  .brand .tick{ font-family:var(--mono); color:var(--yellow); font-size:11px; font-weight:600; margin-left:2px; }
+  nav.links{ display:flex; gap:22px; font-size:13px; font-weight:700; }
+  nav.links a{ text-decoration:none; opacity:0.85; transition:opacity .2s, color .2s; }
+  nav.links a:hover{ opacity:1; color:var(--cyan); }
+  .nav-cta{
+    font-family:var(--mono); font-size:11.5px; font-weight:800;
+    background:linear-gradient(120deg, var(--pink), var(--purple)); color:#fff; padding:10px 18px; border-radius:999px; text-decoration:none;
+    box-shadow:0 6px 20px -6px rgba(255,63,164,0.6); transition:transform .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px) rotate(-1deg); }
+  @media (max-width:860px){ nav.links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:center; overflow:hidden; z-index:1; padding-top:90px;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(255,63,164,0.55), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(47,224,255,0.45), transparent 40%),
+      radial-gradient(circle at 75% 80%, rgba(255,225,53,0.4), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(139,63,255,0.55), transparent 45%),
+      linear-gradient(135deg, #1b1032 0%, #241246 45%, #150c28 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:2; max-width:1180px; margin:0 auto; width:100%; padding:0 24px;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-inner{ grid-template-columns:1fr; } }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; font-weight:700;
+    color:#1c1330; background:var(--yellow); border:3px solid var(--paper);
+    padding:6px 14px; border-radius:999px; margin-bottom:22px; letter-spacing:0.4px; text-transform:uppercase;
+    transform:rotate(-2deg);
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:#1c1330; animation:pulse 1.2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  h1.hero-title{
+    font-family:var(--display); text-transform:uppercase;
+    font-size:clamp(2.4rem,7vw,5rem); line-height:0.98; letter-spacing:0.5px;
+    color:var(--paper); -webkit-text-stroke:3px var(--ink); text-shadow:5px 5px 0 var(--ink);
+  }
+  h1.hero-title .hi{
+    background:linear-gradient(120deg, var(--pink), var(--yellow), var(--cyan));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub{ max-width:520px; margin-top:22px; font-size:1.02rem; color:#e4dbff; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+  .btn-primary, .btn-ghost{
+    font-family:var(--mono); font-weight:800; font-size:13.5px; padding:16px 26px; border-radius:999px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:10px; border:3px solid var(--paper);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{ background:var(--pink); color:#fff; box-shadow:0 10px 0 -3px rgba(0,0,0,0.2); }
+  .btn-primary:hover{ transform:translateY(-3px) rotate(-1deg); }
+  .btn-ghost{ color:var(--paper); background:rgba(255,255,255,0.08); }
+  .btn-ghost:hover{ background:var(--cyan); color:#1c1330; transform:translateY(-3px); }
+  .ca-row{
+    margin-top:26px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11.5px; color:#c9bdf0;
+    background:rgba(255,255,255,0.08); border:2px solid var(--line); border-radius:12px; padding:10px 14px;
+  }
+  .ca-row .ca-val{ color:var(--yellow); overflow-wrap:anywhere; }
+  .copy-btn{
+    font-family:var(--mono); font-size:11px; font-weight:700; cursor:pointer;
+    background:transparent; border:2px solid var(--cyan); color:var(--cyan);
+    padding:6px 10px; border-radius:8px; white-space:nowrap; transition:background .15s, color .15s;
+  }
+  .copy-btn:hover{ background:var(--cyan); color:#1c1330; }
+
+  /* ---------- hero cat showcase ---------- */
+  .cat-stage{ position:relative; display:flex; align-items:center; justify-content:center; min-height:340px; }
+  .cat-plinth{ position:relative; width:min(100%,320px); border-radius:26px; overflow:hidden; transform:rotate(-2deg); }
+  .cat-plinth img{ width:100%; animation: cat-bob 3.6s ease-in-out infinite; }
+  @keyframes cat-bob{ 0%,100%{ transform:translateY(0) rotate(-1deg);} 50%{ transform:translateY(-12px) rotate(1deg);} }
+  .sparkle{ position:absolute; font-size:22px; opacity:0; animation: sparkle-pop 2.4s ease-in-out infinite; }
+  .sparkle-1{ top:-4%; left:-8%; animation-delay:0.2s; }
+  .sparkle-2{ bottom:0%; right:-10%; animation-delay:1s; }
+  .sparkle-3{ top:45%; right:-14%; animation-delay:1.7s; }
+  @keyframes sparkle-pop{ 0%,100%{ opacity:0; transform:scale(0.6) rotate(0deg);} 50%{ opacity:1; transform:scale(1.2) rotate(20deg);} }
+  .cat-caption{
+    position:absolute; bottom:-16px; left:50%; transform:translateX(-50%) rotate(2deg);
+    font-family:var(--display2); font-weight:800; font-size:12px; color:var(--ink); letter-spacing:0.3px;
+    background:var(--yellow); border:3px solid var(--paper); padding:6px 16px; border-radius:999px; text-transform:uppercase;
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{ background:linear-gradient(90deg, var(--pink), var(--purple), var(--cyan)); overflow:hidden; white-space:nowrap; position:relative; z-index:2; }
+  .marquee-track{ display:inline-flex; gap:60px; padding:12px 0; animation:scroll-left 22s linear infinite; }
+  .marquee-track span{ font-family:var(--display2); font-size:13px; font-weight:800; color:#fff; letter-spacing:0.4px; text-transform:uppercase; }
+  .marquee-track span em{ color:rgba(255,255,255,0.7); font-style:normal; margin-left:12px; }
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- sections general ---------- */
+  section{ position:relative; z-index:2; padding:100px 24px; max-width:1180px; margin:0 auto; }
+  .section-tag{ font-family:var(--mono); font-size:11.5px; font-weight:700; color:var(--cyan); display:flex; align-items:center; gap:10px; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.4px; }
+  .section-tag::before{ content:''; width:26px; height:3px; background:var(--pink); border-radius:3px; }
+  h2.section-title{ font-family:var(--display); text-transform:uppercase; font-size:clamp(1.7rem,4vw,2.6rem); max-width:780px; letter-spacing:0.3px; color:var(--paper); -webkit-text-stroke:1.5px var(--ink); }
+  .section-desc{ max-width:620px; margin-top:16px; color:#c9bdf0; }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* alternating light band for readability */
+  .band-light{ background:var(--paper); color:var(--ink); border-radius:36px; margin:0 24px; }
+  .band-light .section-desc{ color:var(--ink-dim); }
+  .band-light h2.section-title{ color:var(--ink); -webkit-text-stroke:0; }
+  .band-light .section-tag{ color:var(--purple); }
+  .band-light .section-tag::before{ background:var(--purple); }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:52px; align-items:center; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-media{ position:relative; border-radius:var(--radius); overflow:hidden; transform:rotate(-1deg); border:5px solid var(--paper); box-shadow:0 18px 40px -18px rgba(0,0,0,0.3); }
+  .about-copy p + p{ margin-top:16px; color:var(--ink-dim); }
+  .about-copy strong{ color:var(--ink); }
+  .stat-row{ display:flex; gap:28px; margin-top:30px; flex-wrap:wrap; }
+  .stat .num{ font-family:var(--display); font-size:1.6rem; color:var(--pink); }
+  .stat .lab{ font-family:var(--mono); font-size:10.5px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.5px; }
+
+  /* ---------- briefcase wisdom (interactive) ---------- */
+  .wisdom-card{
+    margin-top:52px; background:linear-gradient(135deg, var(--purple), var(--pink)); border-radius:var(--radius);
+    padding:38px; text-align:center; border:4px solid var(--paper);
+  }
+  .briefcase-btn{
+    font-family:var(--display); font-size:1.05rem; text-transform:uppercase; letter-spacing:0.5px;
+    background:var(--yellow); color:var(--ink); border:4px solid var(--paper); border-radius:999px; padding:18px 34px; cursor:pointer;
+    box-shadow:0 8px 0 -2px rgba(0,0,0,0.2); transition:transform .15s ease;
+  }
+  .briefcase-btn:hover{ transform:translateY(-3px) scale(1.03); }
+  .briefcase-btn.zap{ animation: zap-shake 0.4s ease; }
+  @keyframes zap-shake{ 0%,100%{ transform:translateX(0);} 25%{ transform:translateX(-4px);} 75%{ transform:translateX(4px);} }
+  .wisdom-quote{
+    margin-top:26px; font-family:var(--display2); font-weight:700; font-size:clamp(1.05rem,2.4vw,1.5rem); color:#fff;
+    min-height:2.4em; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---------- tokenomics ---------- */
+  .tok-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:52px; }
+  @media (max-width:900px){ .tok-grid{ grid-template-columns:repeat(2,1fr); } }
+  .tok-card{ background:var(--paper-dim); border:3px solid var(--ink); border-radius:var(--radius); padding:24px 20px; transition:transform .2s ease; }
+  .tok-card:nth-child(1){ background:#ffe0ef; }
+  .tok-card:nth-child(2){ background:#e0f2ff; }
+  .tok-card:nth-child(3){ background:#fff6d6; }
+  .tok-card:nth-child(4){ background:#e6ffe8; }
+  .tok-card:hover{ transform:translateY(-6px) rotate(-1deg); }
+  .tok-card .tok-val{ font-family:var(--display); font-size:1.3rem; color:var(--ink); }
+  .tok-card .tok-lab{ margin-top:8px; font-size:12.5px; color:var(--ink-dim); font-weight:600; }
+
+  /* ---------- how to buy ---------- */
+  .steps{ margin-top:52px; display:grid; gap:18px; }
+  .step{ display:grid; grid-template-columns:50px 1fr; gap:20px; align-items:start; background:var(--paper-dim); border:3px solid var(--ink); border-radius:var(--radius); padding:22px 24px; }
+  .step .step-num{ font-family:var(--display); font-size:1.1rem; color:#fff; background:var(--pink); width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid var(--ink); }
+  .step h3{ font-family:var(--display2); font-weight:800; font-size:1rem; margin-bottom:6px; }
+  .step p{ color:var(--ink-dim); font-size:0.94rem; }
+
+  /* ---------- roadmap ---------- */
+  .road-line{ position:relative; margin-top:60px; padding-left:26px; border-left:3px dashed var(--ink); }
+  .road-item{ position:relative; padding-bottom:46px; }
+  .road-item:last-child{ padding-bottom:0; }
+  .road-item::before{ content:''; position:absolute; left:-34px; top:2px; width:16px; height:16px; border-radius:50%; background:var(--pink); border:3px solid var(--ink); }
+  .road-phase{ font-family:var(--mono); font-size:11px; font-weight:700; color:var(--purple); letter-spacing:1px; text-transform:uppercase; }
+  .road-item h3{ font-family:var(--display2); font-weight:800; font-size:1.15rem; margin:6px 0 8px; color:var(--ink); }
+  .road-item p{ color:var(--ink-dim); max-width:560px; }
+
+  /* ---------- gallery ---------- */
+  .gallery{ margin-top:52px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media (max-width:860px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
+  .gallery-tile{ position:relative; aspect-ratio:1/1; border-radius:16px; overflow:hidden; border:4px solid var(--ink); transform:rotate(-1deg); }
+  .gallery-tile:nth-child(even){ transform:rotate(1.5deg); }
+  .gallery-tile img{ width:100%; height:100%; object-fit:cover; transition:transform .4s ease, filter .4s ease; }
+  .gallery-tile:hover img{ transform:scale(1.08) rotate(-1.5deg); filter:saturate(1.3); }
+  .gallery-tile .tile-tag{ position:absolute; bottom:8px; left:8px; font-family:var(--mono); font-size:10px; font-weight:700; background:var(--yellow); border:2px solid var(--ink); color:var(--ink); padding:4px 8px; border-radius:6px; }
+  .gallery-tile.wide{ grid-column:span 2; }
+
+  /* ---------- faq ---------- */
+  .faq-item{ border-bottom:2px solid rgba(28,19,48,0.15); }
+  .faq-q{ width:100%; text-align:left; background:none; border:none; color:var(--ink); font-family:var(--display2); font-weight:700; font-size:1rem; padding:22px 0; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+  .faq-q .plus{ font-family:var(--mono); color:var(--pink); font-size:1.3rem; transition:transform .25s ease; flex:none; }
+  .faq-item.open .faq-q .plus{ transform:rotate(45deg); }
+  .faq-a{ max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--ink-dim); font-size:0.94rem; }
+  .faq-a p{ padding-bottom:20px; max-width:640px; }
+
+  .disclaimer{ margin-top:52px; font-family:var(--mono); font-size:11.5px; color:var(--ink-dim); background:#fff0f6; border:2px solid var(--pink); border-radius:14px; padding:16px 18px; }
+  .disclaimer strong{ color:var(--pink); }
+
+  footer{ position:relative; z-index:2; padding:50px 24px 30px; background:var(--bg-deep); }
+  .footer-inner{ max-width:1180px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; }
+  .footer-brand{ font-family:var(--display); font-size:1.05rem; text-transform:uppercase; color:var(--paper); }
+  .footer-brand span{ background:linear-gradient(120deg, var(--pink), var(--cyan)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .footer-links{ display:flex; gap:22px; font-family:var(--mono); font-size:11.5px; font-weight:600; }
+  .footer-links a{ text-decoration:none; color:#c9bdf0; transition:color .2s; }
+  .footer-links a:hover{ color:var(--cyan); }
+  .footer-bottom{ max-width:1180px; margin:30px auto 0; font-size:10.5px; color:#8a7cb5; font-family:var(--mono); }
+
+  .toast{ position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--pink); color:#fff; font-family:var(--mono); font-size:13px; font-weight:800; padding:10px 18px; border-radius:999px; opacity:0; pointer-events:none; z-index:100; transition:opacity .25s ease, transform .25s ease; border:2px solid #fff; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div id="confetti"></div>
+
+<header class="site-nav">
+  <div class="brand">
+    <img src="logo.png" alt="SuitCat logo">
+    SUITCAT <span class="tick">$SUITCAT</span>
+  </div>
+  <nav class="links">
+    <a href="#about">About</a>
+    <a href="#wisdom">Wisdom</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#buy">How to Buy</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="#buy">Buy $SUITCAT</a>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" style="padding-left:0; padding-right:0; max-width:none; margin:0;">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> LIVE ON SOLANA · PUMP.FUN · $SUITCAT</div>
+      <h1 class="hero-title">He means<br><span class="hi">business.</span></h1>
+      <p class="hero-sub">Briefcase in paw, tie straight, up before the market opens. SuitCat doesn't do casual Fridays — he does gains. $SUITCAT is for holders who show up dressed for the job.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://pump.fun/coin/Du9GtdceGBnZCw4hBGC8Ytn1YghVWyVJhWZguNCKpump" target="_blank" rel="noopener">▲ Buy on pump.fun</a>
+        <a class="btn-ghost" href="#wisdom">Get his advice ↓</a>
+      </div>
+      <div class="ca-row">
+        CA: <span class="ca-val" id="ca-text">Du9GtdceGBnZCw4hBGC8Ytn1YghVWyVJhWZguNCKpump</span>
+        <button class="copy-btn" onclick="copyCA()">COPY</button>
+      </div>
+    </div>
+    <div class="cat-stage">
+      <div class="cat-plinth">
+        <img src="logo.png" alt="SuitCat">
+        <div class="sparkle sparkle-1">✨</div>
+        <div class="sparkle sparkle-2">💫</div>
+        <div class="sparkle sparkle-3">⭐</div>
+        <div class="cat-caption">CEO of the vibe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="band-light" style="padding-top:80px; padding-bottom:80px;">
+  <div class="section-tag reveal">01 · THE THESIS</div>
+  <h2 class="section-title reveal">A cat who takes his job more seriously than you take yours.</h2>
+  <div class="about-grid">
+    <div class="about-media reveal">
+      <img src="cover.jpg" alt="SuitCat sticker collage">
+    </div>
+    <div class="about-copy reveal">
+      <p><strong>SuitCat</strong> shows up in the suit, briefcase in paw, ready to close. He doesn't panic-sell. He doesn't check the chart forty times an hour. He has a Pepsi, a plan, and zero chill about hitting his numbers.</p>
+      <p>$SUITCAT is a fair-launch meme coin built around that energy — fully dressed, fully committed, no half-measures. Launched directly on pump.fun, same entry for every holder.</p>
+      <p>This is a meme coin. No product, no revenue, no promises — just a very well-dressed cat and a community that shows up like he does.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="num">100%</div><div class="lab">Fair Launch</div></div>
+        <div class="stat"><div class="num">0 / 0</div><div class="lab">Buy / Sell Tax</div></div>
+        <div class="stat"><div class="num">SOL</div><div class="lab">Chain</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WISDOM (interactive) ================= -->
+<section id="wisdom">
+  <div class="section-tag reveal">02 · BRIEFCASE WISDOM</div>
+  <h2 class="section-title reveal">Open the briefcase. Get the advice you didn't ask for.</h2>
+  <p class="section-desc reveal">SuitCat has never once given financial advice. He has, however, given a lot of opinions.</p>
+  <div class="wisdom-card reveal">
+    <button class="briefcase-btn" id="briefcase-btn">💼 Open the briefcase</button>
+    <div class="wisdom-quote" id="wisdom-quote">click for wisdom</div>
+  </div>
+</section>
+
+<!-- ================= TOKENOMICS ================= -->
+<section id="tokenomics" class="band-light" style="padding-top:80px; padding-bottom:80px;">
+  <div class="section-tag reveal">03 · TOKENOMICS</div>
+  <h2 class="section-title reveal">Simple by design. Nothing to hide.</h2>
+  <p class="section-desc reveal">No team wallet, no hidden mint, no vesting cliff. Same launch curve for everyone, verifiable on-chain.</p>
+  <div class="tok-grid">
+    <div class="tok-card reveal"><div class="tok-val">1B</div><div class="tok-lab">Total Supply</div></div>
+    <div class="tok-card reveal"><div class="tok-val">0%</div><div class="tok-lab">Team Allocation</div></div>
+    <div class="tok-card reveal"><div class="tok-val">0/0</div><div class="tok-lab">Buy/Sell Tax</div></div>
+    <div class="tok-card reveal"><div class="tok-val">Locked</div><div class="tok-lab">LP via pump.fun bonding curve</div></div>
+  </div>
+</section>
+
+<!-- ================= HOW TO BUY ================= -->
+<section id="buy">
+  <div class="section-tag reveal">04 · HOW TO BUY</div>
+  <h2 class="section-title reveal">Four steps. Dress code optional.</h2>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div><h3>Get a Solana wallet</h3><p>Install Phantom, Solflare, or Backpack. Save your seed phrase offline — never share it with anyone or any site.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div><h3>Fund it with SOL</h3><p>Buy SOL on an exchange and withdraw it to your wallet, or transfer in from an existing wallet.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div><h3>Go to pump.fun</h3><p>Paste the contract address below into pump.fun or a Solana DEX aggregator, and verify it matches exactly before swapping.</p></div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div><h3>Swap SOL for $SUITCAT</h3><p>Confirm the transaction in your wallet. Always double-check the contract address — copies and fake tokens exist.</p></div>
+    </div>
+  </div>
+  <div class="ca-row reveal" style="margin-top:26px;">
+    CA: <span class="ca-val" style="color:var(--yellow);">Du9GtdceGBnZCw4hBGC8Ytn1YghVWyVJhWZguNCKpump</span>
+    <button class="copy-btn" onclick="copyCA()">COPY</button>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap" class="band-light" style="padding-top:80px; padding-bottom:80px;">
+  <div class="section-tag reveal">05 · ROADMAP</div>
+  <h2 class="section-title reveal">Not promises. Just quarterly goals.</h2>
+  <div class="road-line">
+    <div class="road-item reveal">
+      <div class="road-phase">Q1 · ONBOARDING</div>
+      <h3>Fair Launch</h3>
+      <p>Launch on pump.fun. First holders clock in, first memes hit the group chat.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">Q2 · TEAM BUILDING</div>
+      <h3>The Office Grows</h3>
+      <p>Community expands, sticker gallery fills out, briefcase wisdom gets screenshotted.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">Q3 · SCALING</div>
+      <h3>Wider Listings</h3>
+      <p>Push for listing on trackers and aggregators as volume and holder count justify it. No guarantees, no timeline.</p>
+    </div>
+    <div class="road-item reveal">
+      <div class="road-phase">Q4 · PROMOTION</div>
+      <h3>Corner Office</h3>
+      <p>Whatever comes next gets decided by whoever's still clocked in. SuitCat doesn't do layoffs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="section-tag reveal">06 · THE OFFICE</div>
+  <h2 class="section-title reveal">Same cat. Different soda. Always in the suit.</h2>
+  <div class="gallery">
+    <div class="gallery-tile wide reveal"><img src="cover.jpg" alt="SuitCat sticker sheet"><span class="tile-tag">the whole crew</span></div>
+    <div class="gallery-tile reveal"><img src="logo.png" alt="SuitCat 1"><span class="tile-tag">#001</span></div>
+    <div class="gallery-tile reveal"><img src="logo.png" alt="SuitCat 2"><span class="tile-tag">#002</span></div>
+  </div>
+  <p class="section-desc reveal" style="margin-top:20px;">Placeholder tiles above reuse your cover and logo — drop the individual sticker variants into the repo and swap the <code>src</code> values to fill this out properly.</p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="band-light" style="padding-top:80px; padding-bottom:80px;">
+  <div class="section-tag reveal">07 · FAQ</div>
+  <h2 class="section-title reveal">Before you ape, read this.</h2>
+  <div style="margin-top:40px;">
+    <div class="faq-item reveal">
+      <button class="faq-q">What is $SUITCAT?<span class="plus">+</span></button>
+      <div class="faq-a"><p>A community meme coin launched on pump.fun (Solana), themed around a very committed, briefcase-carrying cat. It has no utility beyond being a coin people hold and meme about.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is this financial advice?<span class="plus">+</span></button>
+      <div class="faq-a"><p>No — not even the briefcase wisdom. Nothing on this site is financial, investment, or legal advice. Meme coins are highly volatile and speculative; only ever risk what you can afford to lose completely, and do your own research before buying anything.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">How do I verify the real contract address?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Always copy the CA directly from this page or the official pump.fun listing, and compare it character-by-character before swapping. Never trust a contract address pasted in a DM or comment.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Is there a team allocation or presale?<span class="plus">+</span></button>
+      <div class="faq-a"><p>No. $SUITCAT launched as a fair-launch token directly on pump.fun's bonding curve, with the same entry available to every buyer from day one.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q">Where can I follow updates?<span class="plus">+</span></button>
+      <div class="faq-a"><p>Links to official socials go in the footer below — update them with your real X/Telegram/Discord URLs before publishing this site.</p></div>
+    </div>
+  </div>
+  <div class="disclaimer reveal">
+    <strong>Risk notice:</strong> $SUITCAT is a meme coin with no intrinsic value or expectation of financial return. Crypto assets are highly volatile; prices can go to zero. This website is for entertainment and community purposes only and does not constitute financial advice. Always verify the contract address independently before transacting.
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">SUIT<span>CAT</span></div>
+    <div class="footer-links">
+      <a href="#" target="_blank" rel="noopener">Twitter / X</a>
+      <a href="#" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://pump.fun/coin/Du9GtdceGBnZCw4hBGC8Ytn1YghVWyVJhWZguNCKpump" target="_blank" rel="noopener">pump.fun</a>
+      <a href="https://solscan.io/token/Du9GtdceGBnZCw4hBGC8Ytn1YghVWyVJhWZguNCKpump" target="_blank" rel="noopener">Solscan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 $SUITCAT. Not affiliated with any exchange. Not financial advice. DYOR.</div>
+</footer>
+
+<div class="toast" id="toast">Contract address copied</div>
+
+<script>
+  // ---- confetti ----
+  const confettiLayer = document.getElementById('confetti');
+  const confColors = ['#ff3fa4', '#8b3fff', '#2fe0ff', '#ffe135', '#ff8a3d'];
+  const confCount = 34;
+  for(let i=0;i<confCount;i++){
+    const c = document.createElement('div');
+    c.className = 'confetto';
+    const size = 6 + Math.random()*8;
+    c.style.width = size + 'px';
+    c.style.height = (size*0.4) + 'px';
+    c.style.left = (Math.random()*100) + 'vw';
+    c.style.background = confColors[Math.floor(Math.random()*confColors.length)];
+    c.style.animationDuration = (10 + Math.random()*10) + 's';
+    c.style.animationDelay = (Math.random()*12) + 's';
+    confettiLayer.appendChild(c);
+  }
+
+  // ---- copy CA ----
+  function copyCA(){
+    const text = document.getElementById('ca-text').textContent.trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(()=>t.classList.remove('show'), 1800);
+    });
+  }
+
+  // ---- marquee content ----
+  const items = [
+    "$SUITCAT", "HE MEANS BUSINESS", "CA: Du9GtdceGBnZCw4hBGC8Ytn1YghVWyVJhWZguNCKpump",
+    "FAIR LAUNCH", "0/0 TAX", "BRIEFCASE READY", "SOLANA", "PUMP.FUN"
+  ];
+  const track = document.getElementById('marquee-track');
+  const mHtml = items.map(i => `<span>${i}<em>//</em></span>`).join('');
+  track.innerHTML = mHtml + mHtml;
+
+  // ---- scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---- faq accordion ----
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // ---- briefcase wisdom ----
+  const quotes = [
+    "diversify? he's wearing one suit every single day and it's working out fine.",
+    "the market opens when SuitCat says it opens.",
+    "he didn't get this briefcase by panic selling.",
+    "no such thing as a bad day when you dress for the job you want.",
+    "monster, fanta, coca-cola — doesn't matter what's in the can, the suit stays on.",
+    "he's never once said 'I told you so.' he doesn't have to. the briefcase says it.",
+    "kuromi asked him out. he said 'after Q3.'",
+    "he doesn't check the chart. the chart checks him.",
+    "every red candle is just a Tuesday to SuitCat.",
+    "the tie isn't for looks. the tie is a commitment device."
+  ];
+  const briefcaseBtn = document.getElementById('briefcase-btn');
+  const wisdomQuote = document.getElementById('wisdom-quote');
+  briefcaseBtn.addEventListener('click', ()=>{
+    briefcaseBtn.classList.remove('zap');
+    void briefcaseBtn.offsetWidth;
+    briefcaseBtn.classList.add('zap');
+    const pick = quotes[Math.floor(Math.random()*quotes.length)];
+    wisdomQuote.textContent = '"' + pick + '"';
+  });
+</script>
+
+</body>
+</html>
